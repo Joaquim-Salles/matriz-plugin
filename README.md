@@ -1,7 +1,5 @@
 # empresa
 
-> Mirror deste repo mantido por [Joaquim Salles](https://github.com/Joaquim-Salles) para facilitar a distribuição. Autoria e desenvolvimento original: [Thales Laray](https://github.com/thaleslaray/empresa).
-
 Plugin do [Claude Code](https://docs.claude.com/claude-code) pra criar e operar **empresas de IA** — onde o fundador delega domínios inteiros pra agentes especialistas contratados via RH automatizado.
 
 **Versão atual:** v4.3.2 · [CHANGELOG](empresa-plugin/CHANGELOG.md) · [Arquitetura](empresa-plugin/ARCHITECTURE.md)
@@ -185,7 +183,3 @@ Ver [ARCHITECTURE.md](empresa-plugin/ARCHITECTURE.md) pra detalhes do dev loop.
 - **[empresa-plugin/CONNECTORS.md](empresa-plugin/CONNECTORS.md)** — mapeamento de placeholders `~~` pra MCPs reais
 
 ---
-
-## Autor
-
-[Thales Laray](https://github.com/thaleslaray) · [thales@laray.com.br](mailto:thales@laray.com.br)
