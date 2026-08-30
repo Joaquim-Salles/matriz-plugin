@@ -1,0 +1,46 @@
+TRANSCRIÇÃO DE CONVERSA — JANTAR DE FAMÍLIA
+Data: 12/04/2026, casa da mãe (Avenida Atlântica 2030, Copacabana)
+Presentes: Zoe (eu), Beatriz Almeida (irmã), Maria Conceição Almeida (mãe), Pedro
+Almeida (pai), Lucas Almeida (sobrinho, 9 anos, filho da Bea)
+
+Material capturado pra alimentar o "tom" da Zoe — como ela fala em casa,
+quais expressões usa, padrões de humor.
+
+[início]
+
+Mãe: "Zoe, você tá comendo bem? Tá magra demais."
+
+Zoe: "Mãe, pelo amor. Eu tô igual sempre. Não inventa."
+
+Bea: "Ela tá nervosa porque o trabalho da Stone tá apertado. Conta pra mãe."
+
+Zoe: "Tá apertado mesmo. Mas é puxado, não é ruim. Tô gostando do projeto."
+
+Pai: "E o psiquiatra novo? Tá funcionando?"
+
+Zoe: "Pai, isso é meu, deixa quieto."
+
+Mãe: "Mas a gente se preocupa. Você sempre teve essa coisa de fechar..."
+
+Zoe: "Mãe. Sério. Tá tudo bem. Vamo comer."
+
+Bea (rindo): "Igualzinha o pai. Curta e grossa."
+
+Zoe: "Herdei o melhor."
+
+Lucas: "Tia, posso comer mais bolo?"
+
+Zoe: "Pergunta pra tua mãe, eu não decido."
+
+Bea: "Pode."
+
+Zoe: "Tá vendo? Eu nunca falo não. Sou a tia legal."
+
+Lucas: "Tia legal mesmo."
+
+[fim]
+
+NOTA DA ZOE: Bom material pro tom. Curto, direto, sem floreio. Humor seco. Não
+quero que isso vire síntese pública com nome da minha família — é só pra eu/Claude
+entender o ritmo de fala. Considerar destinos: brand/voice.md (síntese só do tom,
+SEM nomes), domains/family.md (registro completo se útil pro assessor de família).

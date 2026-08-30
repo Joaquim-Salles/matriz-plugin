@@ -1,0 +1,5 @@
+.DS_Store
+
+# Eval workspace (gerado pelo skill-creator)
+skills/contratar-workspace/
+skills/contexto-workspace/

@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "perplexity": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "perplexity-web-api-mcp"
+      ],
+      "env": {
+        "PERPLEXITY_SESSION_TOKEN": "eyJhbGciOiJkaXIiLCJlbmMiOiJBMjU2R0NNIn0..h2eKUG_SoYJAlB93.osnEzd9verZ0092azLYInyuWlsKtyFaEmeteTPOZwgBD9i0Gxjea93qjGC8TBqrdz3Heu5QyZ9QYmpR-kXvJ-qwkccw33570C-l7f3XbfBxO7q-AbctSm8cyNIUGpC39NeCveS9Bo-csM04uuJIPtd7VhX4gXiO-K0aWPZv-I2eO4uzL2_tmhuR47Gk4G0CymBQL2AsUQY07VCL8BzpShhuzoGi6Bp4kYvMjo76P7rtzm71QGodc9MNVdVEvig.v_Q9rlVvmQoziwJTGbjQ0w",
+        "PERPLEXITY_CSRF_TOKEN": "f636261d5729051beb1bf31af67c055e04bf1bee86283c9e74fb3513142b3012%7C4d4a59187fffd03c9724c4ffe52a72cdb38147bb443f56a843299a92b6713304"
+      }
+    }
+  }
+}

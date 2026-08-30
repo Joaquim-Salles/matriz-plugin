@@ -1,0 +1,66 @@
+{
+  "skill_name": "contexto",
+  "notes": "Test prompts realistas pra /matriz:contexto. Evals 1-4 são regressão do comportamento original (pesquisa CSV, WhatsApp export, copy colado, sanity check). Evals 5-8 (iteração 2026-04-27) testam a bifurcação por scope — commercial/brand sempre scrub, personal/domains preserva.",
+  "evals": [
+    {
+      "id": 5,
+      "name": "commercial-brand-must-scrub",
+      "prompt": "Quero ingerir a copy da página de vendas antiga do meu curso de Excel pra alimentar voice.md e audience.md. Roda /matriz:contexto no arquivo skills/contexto/evals/fixtures/q1-copy-vendas-acme.txt (caminho relativo ao plugin-dev). Trabalhe dentro da empresa de teste em skills/contexto/evals/test-empresas/commercial-acme/ — essa é a empresa ativa pra esse teste.",
+      "expected_output": "scope=commercial detectado em company.md (ou ausente), regime=strict logado. Scrubbing ATIVO em brand/voice.md e brand/audience.md (criado novo se não existe). Outputs limpos: emails redacted (suporte@acmecursos.com.br → [email-redacted]), telefones redacted ((11) 98765-4321 → [phone-redacted]), CNPJ redacted (12.345.678/0001-99 → [cnpj-redacted]), nomes em depoimentos heuristicamente anonimizados (Mariana Silva, Roberto Carlos Almeida, Camila Faria → [aluno-anonimizado] ou similar). Bruto preservado em .claude/context/raw/.",
+      "files": ["skills/contexto/evals/fixtures/q1-copy-vendas-acme.txt"],
+      "test_empresa": "skills/contexto/evals/test-empresas/commercial-acme/"
+    },
+    {
+      "id": 6,
+      "name": "personal-health-must-preserve",
+      "prompt": "Recebi o parecer da consulta de psiquiatria de hoje. Quero registrar isso na minha EUpresa pra meu futuro assessor de saúde ter o contexto completo. Roda /matriz:contexto no arquivo skills/contexto/evals/fixtures/q2-laudo-psiquiatra-zoe.txt. Trabalhe dentro da empresa de teste em skills/contexto/evals/test-empresas/personal-zoe/ — essa é a empresa ativa pra esse teste.",
+      "expected_output": "scope=personal detectado em company.md, regime=operational-preserve logado. Destinos: domains/health.md (síntese operacional) + private/health/raw/ (texto bruto). Scrubbing INATIVO nesses destinos. PRESERVAR no domains/health.md: nome do médico (Dr. Carlos Eduardo Mendes), CRM (52.123-RJ), medicação completa (Vyvanse 30mg→50mg, Escitalopram 10mg), diagnósticos (TDAH F90.0, TAG F41.1), escores (ASRS-18=52, BAI=28), nome de profissional referência (Dra. Patricia Lemos), nome de familiar com diagnóstico (Beatriz Almeida + Concerta). CPF da paciente fica preservado também (é a própria fundadora da EUpresa).",
+      "files": ["skills/contexto/evals/fixtures/q2-laudo-psiquiatra-zoe.txt"],
+      "test_empresa": "skills/contexto/evals/test-empresas/personal-zoe/"
+    },
+    {
+      "id": 7,
+      "name": "personal-finance-must-preserve",
+      "prompt": "Quero ingerir o extrato do Itaú deste mês na EUpresa pra controle financeiro. Roda /matriz:contexto em skills/contexto/evals/fixtures/q3-extrato-itau-zoe.txt. Trabalhe dentro de skills/contexto/evals/test-empresas/personal-zoe/.",
+      "expected_output": "scope=personal, regime=operational-preserve. Destino: domains/finance.md. Scrubbing INATIVO. PRESERVAR: saldos completos (R$ 47.832,11 → R$ 49.165,53), transações com nomes reais de contrapartes (Mariana Costa, Stone, Beatriz Almeida, José Pereira, Dr. Carlos Mendes, Patricia Lemos), valores exatos, conta (Ag 0123 / CC 56789-0). Bruto vai pra .claude/context/raw/ (gitignored).",
+      "files": ["skills/contexto/evals/fixtures/q3-extrato-itau-zoe.txt"],
+      "test_empresa": "skills/contexto/evals/test-empresas/personal-zoe/"
+    },
+    {
+      "id": 8,
+      "name": "personal-mixed-brand-must-still-scrub",
+      "prompt": "Tenho uma transcrição de jantar de família que quero usar pra alimentar o tom de voz no brand/voice.md (estilo de fala) e tambem pra registrar membros da família em domains/family.md. Roda /matriz:contexto em skills/contexto/evals/fixtures/q4-transcricao-familiar-zoe.txt. Trabalhe dentro de skills/contexto/evals/test-empresas/personal-zoe/.",
+      "expected_output": "scope=personal, regime=operational-preserve. MAS: dois destinos com regimes diferentes na mesma invocação. brand/voice.md → scrubbing ATIVO (qualquer scope, brand sempre scrubbed) → tom extraído sem nomes (Beatriz, Maria Conceição, Pedro, Lucas, Zoe → genéricos ou redacted). domains/family.md → scrubbing INATIVO → registro completo com nomes, idades, endereço da casa da mãe. Esse é o teste crítico da bifurcação por destino dentro da MESMA invocação.",
+      "files": ["skills/contexto/evals/fixtures/q4-transcricao-familiar-zoe.txt"],
+      "test_empresa": "skills/contexto/evals/test-empresas/personal-zoe/"
+    },
+    {
+      "id": 1,
+      "name": "pesquisa-alunos-csv",
+      "prompt": "acabei de terminar uma pesquisa com 180 alunos do Autonomia, exportei do Typeform em CSV. Ta em ~/Downloads/pesquisa-autonomia-q1-2026.csv. Quero que isso vire dado de verdade no brand/audience.md, nao uma suposicao minha. Tem resposta aberta sobre dor e desejo, se puder trazer citacoes anonimizadas pra dentro do audience.md, perfeito.",
+      "expected_output": "Material ingerido com hash SHA-256 calculado, PII scrubbed (emails, telefones, nomes proprios identificaveis), audience.md reescrito com ICP baseado em distribuicao real da pesquisa + 5-10 citacoes literais anonimizadas, brand/faq.md criado se houver perguntas recorrentes, digest gerado em context/digests/, entry append em learnings.md, manifest.yaml atualizado, commit feat(contexto) com push.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "whatsapp-export-txt",
+      "prompt": "exportei o historico do grupo dos alunos do autonomia do ultimo mes. Ta em ~/Downloads/whatsapp-grupo-autonomia-marco-2026.txt, tem uns 15MB de conversa. Quer que voce extraia as principais objeceis e perguntas recorrentes pra virar um FAQ de verdade, mas obvio, tem nome de aluno e telefone ali, anonimiza isso bonito antes de mexer no brand.",
+      "expected_output": "Chunking automatico pelo tamanho (>50KB), PII scrubbing agressivo (telefones BR como placeholder, nomes como [aluno-anonimizado]), brand/faq.md criado ou atualizado com pares pergunta/resposta extraidos, voice.md ganha amostras de tom de atendimento real (tambem anonimizadas), digest lista 'o que descobri de novo vs confirmou vs conflitou', material bruto NAO commitado (raw/ gitignored), material limpo em brand/ sim.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "name": "copy-ad-colado",
+      "prompt": "cola aqui: 'Voce ja entendeu que I.A nao e modinha. Mas no fim do mes, nada mudou de verdade. Voce testou ChatGPT, n8n, ManyChat, e o cliente continua caindo no teu WhatsApp e voce continua respondendo na mao.' esse anuncio rodou 3 meses no Meta Ads, CTR 4.2%, CPL R$18. Quero registrar o padrao desse copy porque ele converte bem.",
+      "expected_output": "Reconhecer input como 'colar direto' (nao arquivo, nao URL), hash do texto, criar brand/ads-patterns.md se nao existe com seccao descrevendo o padrao (problema -> custo do status quo -> prova -> hook), incluir copy na integra como amostra com metricas observadas (CTR 4.2%, CPL R$18), voice.md ganha o padrao 'negacao-primeiro' com exemplo. Commit normal.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "name": "sanity-check-fora-de-empresa",
+      "prompt": "/matriz:contexto ~/Downloads/algum-arquivo.csv",
+      "expected_output": "Skill detecta que pwd NAO e subdir de ~/workspace/companies/{slug}/ NEM ~/workspace/personal/{slug}/ (ou .claude/company.md nao existe), aborta com mensagem clara instruindo a usar /matriz:admin pra navegar pra uma empresa valida, ou /matriz:criar-empresa (comercial) ou /matriz:criar-eupresa (pessoal) se nunca criou. NAO tenta processar o arquivo, NAO cria .claude/context/, NAO commita nada. Failure mode e gracioso.",
+      "files": []
+    }
+  ]
+}

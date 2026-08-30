@@ -1,0 +1,27 @@
+EXTRATO BANCÁRIO — ITAÚ PERSONNALITÉ
+Conta: Ag 0123 / CC 56789-0
+Titular: Zoe Almeida — CPF 123.456.789-00
+Período: 01/04/2026 a 25/04/2026
+
+SALDO INICIAL: R$ 47.832,11
+
+LANÇAMENTOS
+
+03/04 — TED RECEBIDA — Cliente Mariana Costa, NF #4421 ........... +R$ 8.500,00
+05/04 — DÉBITO AUTOMÁTICO — Bradesco Saúde plano top ............... -R$ 1.247,80
+07/04 — PIX ENVIADO — Beatriz Almeida (irmã, ajuda mensal mãe) ..... -R$ 2.000,00
+12/04 — TED ENVIADA — Aluguel imóvel Lagoa, locador José Pereira .. -R$ 6.800,00
+12/04 — TARIFA TED ............................................... -R$ 12,90
+15/04 — DÉBITO CARTÃO — Pão de Açúcar Ipanema ...................... -R$ 487,33
+17/04 — TED RECEBIDA — Cliente Stone Pagamentos, projeto Q2 ...... +R$ 12.000,00
+18/04 — PIX ENVIADO — Dr. Carlos Mendes (consulta psiquiatra) ...... -R$ 800,00
+20/04 — DÉBITO AUTOMÁTICO — Cartão Mastercard fatura abril ........ -R$ 4.213,55
+22/04 — TED ENVIADA — IPTU 2026 parcela 4 .......................... -R$ 1.105,00
+23/04 — PIX ENVIADO — Patricia Lemos (avaliação neuropsicológica) .. -R$ 2.500,00
+
+SALDO FINAL: R$ 49.165,53
+
+OBSERVAÇÕES (notas pessoais da titular):
+- Renda do mês até agora: 20.500 (Mariana Costa + Stone)
+- Conferir se a despesa com a Patricia Lemos é dedutível IR
+- Ajuste mensal pra mãe (via Bea): R$ 2.000 (combinado de janeiro)

@@ -1,0 +1,15 @@
+{
+  "name": "thaleslaray-matriz",
+  "owner": {
+    "name": "Thales Laray"
+  },
+  "plugins": [
+    {
+      "name": "matriz",
+      "source": "./matriz-plugin",
+      "description": "Cria e gerencia empresas de IA com agentes especialistas. Bootstrapa com RH, contrata via pesquisa de mercado, e escala o time.",
+      "version": "5.5.0"
+    }
+  ],
+  "id": "thaleslaray-matriz"
+}

@@ -1,0 +1,18 @@
+{
+  "$comment": "Schema do progress file. Salvar em .claude/agent-memory/{id}/onboarding-progress.json",
+  "employee_id": "{id}",
+  "type": "knowledge-heavy | tool-heavy",
+  "started_at": "YYYY-MM-DD",
+  "steps": {
+    "1_verificacao": { "status": "done | pending", "at": "YYYY-MM-DD" },
+    "2_checklist":   { "status": "done | pending", "at": "YYYY-MM-DD", "skip": "knowledge-heavy (opcional)" },
+    "3_plano":       { "status": "done | pending", "at": "YYYY-MM-DD", "skip": "knowledge-heavy (opcional)" },
+    "4_instalacao":  { "status": "done | pending", "at": "YYYY-MM-DD", "skip": "knowledge-heavy (opcional)" },
+    "4b_auditoria_conta": { "status": "done | pending | skip", "at": "YYYY-MM-DD", "skip": "knowledge-heavy ou role sem meta-ads (opcional)", "result": "act_{id}, pixel_{id} (opcional)" },
+    "5_relatorio":   { "status": "done | pending", "at": "YYYY-MM-DD", "skip": "knowledge-heavy (opcional)" },
+    "6_validacao":   { "status": "done | pending", "at": "YYYY-MM-DD", "result": "N confirmados, N ajustados" },
+    "7_team":        { "status": "done | pending", "at": "YYYY-MM-DD" },
+    "8_discovery":   { "status": "done | pending", "at": "YYYY-MM-DD" },
+    "9_graduacao":   { "status": "done | pending", "at": "YYYY-MM-DD" }
+  }
+}

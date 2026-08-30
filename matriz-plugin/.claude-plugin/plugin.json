@@ -1,0 +1,9 @@
+{
+  "name": "matriz",
+  "version": "5.5.0",
+  "description": "Cria e gerencia empresas de IA com agentes especialistas. Bootstrapa com RH, contrata via pesquisa de mercado (Perplexity), e escala o time com Agent Teams.",
+  "author": {
+    "name": "Thales Laray"
+  },
+  "license": "See LICENSE"
+}
